@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# CineScope
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+CineScope is a React, TypeScript, and Vite movie browser powered by TMDB. Movie data is requested through the Vercel serverless function in `api/tmdb/[...path].ts`; the TMDB access token stays on the server and is not included in the browser bundle.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Copy `.env.example` to `.env.local` and set `TMDB_ACCESS_TOKEN` to a TMDB API Read Access Token (v4).
+2. Install dependencies with `npm install`.
+3. With the Vercel CLI installed and the project linked, run `vercel dev` so the `/api/tmdb` function is available. `npm run dev` starts only Vite and does not run the API function.
 
-## React Compiler
+## Deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Deploy this project to Vercel, which runs the `/api/tmdb` function. GitHub can host the source repository, but GitHub Pages and other static-only hosts cannot run this API function; do not expose the TMDB token in a `VITE_` variable to work around that.
 
-## Expanding the Oxlint configuration
+In the Vercel project settings, add `TMDB_ACCESS_TOKEN` with your TMDB API Read Access Token for the Production and Preview environments, then redeploy. The same variable name is used by the serverless function and `.env.example`. If the app loads but movie lists are empty, check the deployment's function logs and confirm that the variable is configured for the environment being viewed.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Build
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm run build
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
