@@ -1,6 +1,6 @@
 # CineScope
 
-CineScope is a React, TypeScript, and Vite movie browser powered by TMDB. Movie data is requested through the Vercel serverless function in `api/[...path].ts`; the TMDB access token stays on the server and is not included in the browser bundle.
+CineScope is a React, TypeScript, and Vite movie browser powered by TMDB. Movie data is requested through the Vercel serverless function in `api/tmdb.ts`; `vercel.json` routes TMDB paths to that function. The TMDB access token stays on the server and is not included in the browser bundle.
 
 ## Local development
 

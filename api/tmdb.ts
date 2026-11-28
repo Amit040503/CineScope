@@ -11,13 +11,11 @@ export default async function handler(
   }
 
   const path = req.query.path;
-  const pathSegments = Array.isArray(path) ? path : path ? [path] : [];
+  const endpoint = Array.isArray(path) ? path.join("/") : path;
 
-  if (pathSegments[0] !== "tmdb" || pathSegments.length < 2) {
+  if (!endpoint) {
     return res.status(400).json({ message: "TMDB endpoint is missing." });
   }
-
-  const endpoint = pathSegments.slice(1).join("/");
 
   const query = new URLSearchParams();
 
